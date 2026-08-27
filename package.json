@@ -1,0 +1,20 @@
+{
+  "name": "workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo con api-service, frontend-app y shared-libs.",
+  "workspaces": [
+    "api-service",
+    "frontend-app",
+    "shared-libs"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=shared-libs && npm run build --workspace=api-service && npm run build --workspace=frontend-app",
+    "dev:api": "npm run dev --workspace=api-service",
+    "dev:frontend": "npm run dev --workspace=frontend-app",
+    "dev:shared": "npm run dev --workspace=shared-libs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
